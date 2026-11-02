@@ -41,9 +41,10 @@ PlasmoidItem {
     function refresh() {
         root.nowMs = Date.now();
         root.nextPollMs = root.nowMs + root.pollIntervalMs;
-        // The trailing comment is a cheap cache-buster: the executable engine
-        // treats every distinct source string as a new request.
-        executableEngine.connectSource(shellQuote(helperPath) + " json # " + Date.now());
+        // Stable source name: the engine re-runs a known source once its 1 s
+        // minimum polling interval has passed, and a unique name per poll leaves
+        // one ExecutableContainer behind each time.
+        executableEngine.connectSource(shellQuote(helperPath) + " json");
     }
 
     function errorMessageFor(code) {
