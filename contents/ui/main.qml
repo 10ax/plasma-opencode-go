@@ -101,6 +101,9 @@ PlasmoidItem {
     // without any visual hierarchy.
     readonly property int smallPointSize: Math.max(6, Kirigami.Theme.defaultFont.pointSize - 1)
 
+    readonly property int trayIconSizePercent: Math.max(50, Math.min(150,
+        Number(Plasmoid.configuration.trayIconSizePercent) || 100))
+
     Plasmoid.icon: "opencode-go"
     Plasmoid.status: PlasmaCore.Types.ActiveStatus
     Plasmoid.title: i18n("OpenCode Go Usage")
@@ -123,12 +126,23 @@ PlasmoidItem {
         // toolTipMainText / toolTipSubText above. A QQC2.ToolTip on this
         // MouseArea would open a second, clipped bubble on top of it.
 
-        // The tray hands us the panel's icon size as our height. With the
+        // The tray hands us the panel's content height as our height. With the
         // percentage text off we ask for no width of our own, so the tray keeps
         // giving us that square slot; with it on we widen to fit the text.
         anchors.fill: parent
         implicitWidth: Plasmoid.configuration.showTrayText ? compactRow.implicitWidth : 0
         hoverEnabled: true
+
+        // The tray caps its own items at smallMedium (22 px) when
+        // scaleIconsToFit is off, which is the default, while our slot is as
+        // tall as the panel: filling it makes the icon look oversized next to
+        // the other tray icons. Start from the tray's size, scale it by the
+        // setting, and never exceed the slot.
+        readonly property int iconSize: {
+            const wanted = Math.round(Kirigami.Units.iconSizes.smallMedium
+                * root.trayIconSizePercent / 100);
+            return height > 0 ? Math.min(wanted, Math.round(height)) : wanted;
+        }
 
         onClicked: root.expanded = !root.expanded
 
@@ -141,10 +155,7 @@ PlasmoidItem {
             Kirigami.Icon {
                 source: Plasmoid.icon
                 active: compactMouseArea.containsMouse
-                // Square, and as large as the slot allows.
-                implicitWidth: compactMouseArea.height > 0
-                    ? compactMouseArea.height
-                    : Kirigami.Units.iconSizes.medium
+                implicitWidth: compactMouseArea.iconSize
                 implicitHeight: implicitWidth
             }
 

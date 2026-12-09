@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Controls as QQC2
+import QtQuick.Layouts
 
 import org.kde.kcmutils as KCM
 import org.kde.kirigami as Kirigami
@@ -24,6 +25,7 @@ KCM.SimpleKCM {
     property alias cfg_showMonthly: monthlyCheck.checked
     property alias cfg_showFooter: footerCheck.checked
     property alias cfg_showTrayText: trayTextCheck.checked
+    property alias cfg_trayIconSizePercent: iconSizeSpin.value
 
     // Not an alias: ComboBox maps its current index to a string value.
     property string cfg_percentMode
@@ -89,6 +91,27 @@ KCM.SimpleKCM {
         QQC2.CheckBox {
             id: trayTextCheck
             text: i18n("Show the percentage next to the tray icon")
+        }
+
+        QQC2.SpinBox {
+            id: iconSizeSpin
+
+            Kirigami.FormData.label: i18n("Tray icon size:")
+
+            from: 50
+            to: 150
+            stepSize: 5
+            editable: true
+            textFromValue: (value) => i18n("%1%", value)
+            valueFromText: (text) => Number.parseInt(text, 10) || 100
+        }
+
+        QQC2.Label {
+            Layout.maximumWidth: Kirigami.Units.gridUnit * 16
+            wrapMode: Text.WordWrap
+            opacity: 0.7
+            font: Kirigami.Theme.smallFont
+            text: i18n("100% is the same size as the other tray icons. The panel slot caps it, so larger values are clipped in a thin panel.")
         }
     }
 }

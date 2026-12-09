@@ -97,6 +97,7 @@ has:
 | Show last update and next refresh | on | Hides the footer row and its separator |
 | Show | Percentage used | Or *Percentage remaining* — switches both the number and the bar |
 | Show the percentage next to the tray icon | off | e.g. `Monthly 43%` next to the tray icon |
+| Tray icon size | 100% | 50–150% of the tray's standard icon size; 100 matches the other tray icons |
 
 The settings live in `~/.config/plasma-org.kde.plasma.desktop-appletsrc`, defined
 by `contents/config/main.xml` and edited through

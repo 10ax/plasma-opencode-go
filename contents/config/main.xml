@@ -34,5 +34,9 @@
       <label>Show the worst meter's percentage next to the tray icon.</label>
       <default>false</default>
     </entry>
+    <entry name="trayIconSizePercent" type="Int">
+      <label>Icon size as a percentage of the system tray's standard icon size (100 matches the other tray icons).</label>
+      <default>100</default>
+    </entry>
   </group>
 </kcfg>
